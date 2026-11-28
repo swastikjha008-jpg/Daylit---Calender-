@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Daylit design tokens. Neutral surfaces, one warm "sunlight" accent, and room for the celebrations to shine. */
+:root {
+  --background: #f6f5f2;
+  --foreground: #1d1d1f;
+  --card: #ffffff;
+  --muted: #efede8;
+  --muted-foreground: #6b6b70;
+  --subtle: #a1a1a6;
+  --border: rgb(29 29 31 / 0.1);
+  --input: rgb(29 29 31 / 0.16);
+  --ring: #e0501b;
+  --primary: #1d1d1f;
+  --primary-foreground: #ffffff;
+  --sun: #ff7a45;
+  --sun-soft: rgb(255 122 69 / 0.13);
+  --sun-text: #b93c0c;
+  --destructive: #c62a1f;
+  --success: #1a8a4a;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #0c0c0e;
+  --foreground: #f5f5f7;
+  --card: #151517;
+  --muted: #1e1e21;
+  --muted-foreground: #a1a1a6;
+  --subtle: #6e6e73;
+  --border: rgb(255 255 255 / 0.09);
+  --input: rgb(255 255 255 / 0.16);
+  --ring: #ff8a5c;
+  --primary: #f5f5f7;
+  --primary-foreground: #111113;
+  --sun: #ff8a5c;
+  --sun-soft: rgb(255 138 92 / 0.16);
+  --sun-text: #ffa07a;
+  --destructive: #ff6b60;
+  --success: #46c173;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle: var(--subtle);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-sun: var(--sun);
+  --color-sun-soft: var(--sun-soft);
+  --color-sun-text: var(--sun-text);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --radius-control: 0.625rem;
+  --radius-panel: 0.875rem;
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--sun-soft);
+}
+
+/* thin, quiet scrollbars for the sidebar */
+.dl-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* ───────── overlays: small, purposeful motion ───────── */
+@keyframes dl-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* Tailwind v4 centres dialogs with the `translate` property, so these animate `scale` and never `transform`. */
+@keyframes dl-pop {
+  from { opacity: 0; scale: 0.97; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes dl-sheet {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes dl-menu {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes dl-check {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+.dl-overlay[data-state="open"] { animation: dl-fade 160ms ease-out; }
+.dl-overlay[data-state="closed"] { animation: dl-fade 110ms ease-in reverse forwards; }
+.dl-dialog[data-state="open"] { animation: dl-pop 200ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.dl-dialog[data-state="closed"] { animation: dl-fade 100ms ease-in reverse forwards; }
+.dl-sheet[data-state="open"] { animation: dl-sheet 280ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.dl-sheet[data-state="closed"] { animation: dl-sheet 200ms ease-in reverse forwards; }
+.dl-menu[data-state="open"] { animation: dl-menu 140ms ease-out; }
+.dl-check[data-state="checked"] { animation: dl-check 240ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-overlay, .dl-dialog, .dl-sheet, .dl-menu, .dl-check {
+    animation: none !important;
+  }
+}
